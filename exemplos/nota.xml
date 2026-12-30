@@ -1,0 +1,6 @@
+<NFe xmlns="http://www.portalfiscal.inf.br/nfe">
+  <infNFe>
+    <ide><mod>65</mod><dhEmi>2026-04-15T10:00:00-03:00</dhEmi></ide>
+    <total><ICMSTot><vNF>14.50</vNF></ICMSTot></total>
+  </infNFe>
+</NFe>
