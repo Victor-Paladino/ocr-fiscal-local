@@ -1,12 +1,18 @@
-# Do recibo à planilha
+![OCR local em Python. Recibo fictício de 15/04/2026 com café de R$ 8,50 e suco de R$ 6,00. Total de R$ 14,50.](exemplos/capa.png)
 
-Um leitor local em Python para extrair **datas, totais e itens** de documentos de exemplo. O resultado vai para Excel, CSV e JSON. O processamento usa a CPU e dispensa APIs de OCR e de modelos de linguagem.
+# OCR fiscal local em Python
 
-[Executar a demo](#executar-a-demo) · [Conferir com outras fontes](#conferir-com-outras-fontes) · [Desempenho](#desempenho) · [Testes](#testes)
+Extraia datas, totais e itens de notas e recibos, confira os lançamentos e exporte os resultados em **Excel, CSV e JSON**. A leitura roda na CPU, sem enviar documentos a serviços externos.
 
-![Recibo fictício de 15/04/2026 com café de R$ 8,50 e suco de R$ 6,00. O leitor retorna a data 2026-04-15, o total de 1450 centavos e o status ok.](exemplos/recibo-ocr.png)
+[Executar a demo](#executar-a-demo) · [Processar arquivos](#processar-arquivos) · [Tabelas e páginas](#tabelas-e-páginas) · [Testes](#testes)
 
-**E se dois recibos tiverem a mesma data e o mesmo total?** Se houver um único lançamento correspondente na fonte, o leitor preserva os dois recibos, marca a correspondência como `ambiguo` e sinaliza as duas linhas para revisão. Isso evita escolher uma compra sem informação suficiente.
+| Etapa | O que acontece |
+| --- | --- |
+| Leitura | O leitor trata imagens, processa PDFs e lê XMLs de NF-e e NFC-e sem aplicar OCR ao XML. |
+| Conferência | Compara datas e totais com fontes em CSV ou Excel e sinaliza possíveis duplicidades. |
+| Exportação | Preserva os registros que precisam de revisão e permite gerar um relatório HTML local. |
+
+**Dois recibos, um lançamento.** Se os dois recibos têm a mesma data e o mesmo total, o leitor sinaliza a correspondência como `ambiguo` e mantém as duas linhas para revisão.
 
 ## Executar a demo
 
